@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BYTE — Technology Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,100;0,400;0,700;1,100;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f4f0;
+    --ink: #0e0e0e;
+    --muted: #888;
+    --accent: #c8f53a;
+    --accent-dark: #a8d220;
+    --card-bg: #ffffff;
+    --border: #e0dfd8;
+    --mono: 'DM Mono', monospace;
+    --serif: 'Fraunces', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    animation: slideDown .5s ease both;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .logo span {
+    background: var(--accent);
+    color: var(--ink);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-family: var(--mono);
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .5px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--bg) !important;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 12px !important;
+    letter-spacing: .5px;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: #333 !important; color: var(--bg) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    margin-top: 60px;
+    padding: 90px 40px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: end;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: fadeUp .6s .1s ease both;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 100;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    animation: fadeUp .6s .2s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 340px;
+    margin-top: 20px;
+    line-height: 1.7;
+    animation: fadeUp .6s .3s ease both;
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+    animation: fadeUp .6s .4s ease both;
+  }
+
+  .hero-stat {
+    text-align: right;
+  }
+  .hero-stat .num {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .hero-stat .label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .scroll-hint {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 1px; color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 30px;
+    animation: fadeUp .6s .5s ease both;
+  }
+  .scroll-hint::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--muted);
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    background: var(--ink);
+    color: var(--accent);
+  }
+  .ticker {
+    display: flex;
+    gap: 60px;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  .ticker span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .ticker-dot { color: #555; }
+
+  /* ── FEATURED ── */
+  .section { padding: 60px 40px; }
+  .section-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .section-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .section-link {
+    font-size: 11px; letter-spacing: 1px; color: var(--muted);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .section-link:hover { color: var(--ink); }
+
+  /* Featured card */
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 2px;
+  }
+
+  .featured-main {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 48px;
+    cursor: pointer;
+    transition: transform .3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .featured-main::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(200,245,58,.08));
+    pointer-events: none;
+  }
+  .featured-main:hover { transform: scale(1.005); }
+
+  .featured-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .featured-main h2 {
+    font-family: var(--serif);
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .featured-main p {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 32px;
+  }
+
+  .featured-meta {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 11px; color: #666;
+  }
+  .featured-meta .author { color: var(--accent); }
+
+  .featured-side {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .side-card {
+    background: var(--card-bg);
+    padding: 28px 32px;
+    flex: 1;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: border-color .2s, background .2s;
+  }
+  .side-card:hover {
+    border-left-color: var(--accent);
+    background: #fafaf7;
+  }
+
+  .side-tag {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .side-card h3 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -.5px;
+    margin-bottom: 8px;
+  }
+
+  .side-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .side-meta {
+    margin-top: 14px;
+    font-size: 11px;
+    color: #bbb;
+  }
+
+  /* ── ARTICLES LIST ── */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .article-card {
+    background: var(--card-bg);
+    padding: 32px;
+    cursor: pointer;
+    transition: background .2s;
+    position: relative;
+  }
+  .article-card:hover { background: #f9f9f5; }
+  .article-card:hover .read-more { opacity: 1; transform: translateX(0); }
+
+  .article-num {
+    font-size: 11px;
+    color: var(--border);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .article-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+
+  .article-card h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -.5px;
+    margin-bottom: 10px;
+  }
+
+  .article-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  .article-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: #bbb;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: auto;
+  }
+
+  .read-more {
+    color: var(--ink);
+    font-weight: 500;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity .2s, transform .2s;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    margin: 2px 40px 60px;
+    background: var(--accent);
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .newsletter h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .newsletter h2 em { font-style: italic; font-weight: 100; }
+
+  .newsletter p {
+    font-size: 13px;
+    color: #444;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  .nl-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nl-input {
+    background: var(--ink);
+    border: none;
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 16px 20px;
+    outline: none;
+    border-radius: 2px;
+    placeholder-color: #555;
+  }
+  .nl-input::placeholder { color: #555; }
+
+  .nl-btn {
+    background: var(--ink);
+    color: var(--accent);
+    border: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 16px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background .2s;
+  }
+  .nl-btn:hover { background: #222; }
+
+  .nl-note { font-size: 11px; color: #666; }
+
+  /* ── TOPICS ── */
+  .topics-grid {
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .topic-pill {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: all .2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .topic-pill:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .topic-count {
+    font-size: 10px;
+    color: var(--muted);
+    transition: color .2s;
+  }
+  .topic-pill:hover .topic-count { color: #888; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .footer-brand .logo { margin-bottom: 10px; }
+  .footer-brand p { font-size: 12px; line-height: 1.6; max-width: 240px; }
+
+  footer h4 {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 8px; }
+  footer ul a { text-decoration: none; color: var(--muted); transition: color .2s; }
+  footer ul a:hover { color: var(--ink); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes fadeUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 70px 20px 40px; }
+    .hero-right { align-items: flex-start; flex-direction: row; }
+    .featured-grid { grid-template-columns: 1fr; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .newsletter { grid-template-columns: 1fr; margin: 2px 20px 40px; padding: 40px 30px; }
+    .section { padding: 40px 20px; }
+    footer { grid-template-columns: 1fr; padding: 30px 20px; }
+    .footer-bottom { padding: 16px 20px; flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">BYTE <span>BETA</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Articles</a></li>
+    <li><a href="#">Topics</a></li>
+    <li><a href="#">Podcast</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#" class="nav-cta">Subscribe</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="hero-label">Technology & Digital Culture</p>
+    <h1>The <em>internet</em><br>explained,<br>simply.</h1>
+    <p class="hero-sub">Deep dives, sharp analysis, and quiet observations on how technology shapes the world we live in.</p>
+    <div class="scroll-hint">Scroll to explore</div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat">
+      <div class="num">48K</div>
+      <div class="label">Monthly Readers</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">312</div>
+      <div class="label">Articles Published</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>AI Models</span><span class="ticker-dot">✦</span>
+    <span>Open Source</span><span class="ticker-dot">✦</span>
+    <span>Cybersecurity</span><span class="ticker-dot">✦</span>
+    <span>Web Development</span><span class="ticker-dot">✦</span>
+    <span>Startups</span><span class="ticker-dot">✦</span>
+    <span>Cloud Computing</span><span class="ticker-dot">✦</span>
+    <span>Privacy</span><span class="ticker-dot">✦</span>
+    <span>Hardware</span><span class="ticker-dot">✦</span>
+    <span>AI Models</span><span class="ticker-dot">✦</span>
+    <span>Open Source</span><span class="ticker-dot">✦</span>
+    <span>Cybersecurity</span><span class="ticker-dot">✦</span>
+    <span>Web Development</span><span class="ticker-dot">✦</span>
+    <span>Startups</span><span class="ticker-dot">✦</span>
+    <span>Cloud Computing</span><span class="ticker-dot">✦</span>
+    <span>Privacy</span><span class="ticker-dot">✦</span>
+    <span>Hardware</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<section class="section reveal">
+  <div class="section-header">
+    <span class="section-title">Featured Stories</span>
+    <a href="#" class="section-link">View all →</a>
+  </div>
+  <div class="featured-grid">
+    <div class="featured-main">
+      <div class="featured-tag">Cover Story</div>
+      <h2>The Quiet Revolution Inside Your Pocket</h2>
+      <p>How modern smartphone chips became more powerful than the computers that sent humans to the moon — and what that means for the next decade of computing.</p>
+      <div class="featured-meta">
+        <span class="author">Maya Chen</span>
+        <span>·</span>
+        <span>8 min read</span>
+        <span>·</span>
+        <span>Mar 27, 2026</span>
+      </div>
+    </div>
+    <div class="featured-side">
+      <div class="side-card">
+        <div class="side-tag">AI</div>
+        <h3>When Algorithms Write the Algorithm</h3>
+        <p>A new generation of AI tools are now building AI tools. We explore what this recursive loop means for software development.</p>
+        <div class="side-meta">6 min · James Osei</div>
+      </div>
+      <div class="side-card">
+        <div class="side-tag">Privacy</div>
+        <h3>The Price of Free: Your Data in 2026</h3>
+        <p>After years of promises, is digital privacy finally becoming a right — or just a premium feature?</p>
+        <div class="side-meta">5 min · Lena Novak</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="section reveal">
+  <div class="section-header">
+    <span class="section-title">Latest Articles</span>
+    <a href="#" class="section-link">Browse all →</a>
+  </div>
+  <div class="articles-grid">
+    <div class="article-card">
+      <div class="article-num">01</div>
+      <div class="article-tag">Web Dev</div>
+      <h3>CSS is Having a Renaissance</h3>
+      <p>With container queries, cascade layers, and native nesting, CSS in 2026 looks nothing like the stylesheet language you learned years ago.</p>
+      <div class="article-footer">
+        <span>4 min read</span>
+        <span class="read-more">Read →</span>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="article-num">02</div>
+      <div class="article-tag">Startups</div>
+      <h3>Why Boring Startups Are Winning Right Now</h3>
+      <p>The era of flashy unicorn narratives is cooling. Founders who quietly solve real problems are pulling ahead in a market that rewards sustainability.</p>
+      <div class="article-footer">
+        <span>6 min read</span>
+        <span class="read-more">Read →</span>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="article-num">03</div>
+      <div class="article-tag">Security</div>
+      <h3>Passkeys Are Almost Here. Almost.</h3>
+      <p>Passwordless authentication promised to fix logins forever. Here's why adoption is still frustratingly slow despite near-universal device support.</p>
+      <div class="article-footer">
+        <span>5 min read</span>
+        <span class="read-more">Read →</span>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="article-num">04</div>
+      <div class="article-tag">Hardware</div>
+      <h3>The Return of the Local Machine</h3>
+      <p>After a decade of moving everything to the cloud, powerful edge devices are pulling workloads back to the device in your hand or on your desk.</p>
+      <div class="article-footer">
+        <span>7 min read</span>
+        <span class="read-more">Read →</span>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="article-num">05</div>
+      <div class="article-tag">Open Source</div>
+      <h3>How One Developer's Side Project Runs Half the Internet</h3>
+      <p>The curious, under-told story of curl — the command-line tool quietly powering billions of requests across every industry on earth.</p>
+      <div class="article-footer">
+        <span>9 min read</span>
+        <span class="read-more">Read →</span>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="article-num">06</div>
+      <div class="article-tag">Culture</div>
+      <h3>The 10x Engineer Was Always a Myth</h3>
+      <p>We debunk the enduring legend of the lone genius coder and make the case for why team culture compounds faster than individual talent.</p>
+      <div class="article-footer">
+        <span>5 min read</span>
+        <span class="read-more">Read →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter reveal">
+  <div>
+    <h2>Stay <em>ahead</em><br>of the curve.</h2>
+    <p>One email per week. No noise, no spam — just the most important technology stories, distilled clearly.</p>
+  </div>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="your@email.com">
+    <button class="nl-btn">Subscribe Free →</button>
+    <span class="nl-note">Join 48,000+ readers. Unsubscribe anytime.</span>
+  </div>
+</div>
+
+<!-- TOPICS -->
+<section class="section reveal">
+  <div class="section-header">
+    <span class="section-title">Browse by Topic</span>
+  </div>
+  <div class="topics-grid">
+    <div class="topic-pill">Artificial Intelligence <span class="topic-count">84</span></div>
+    <div class="topic-pill">Web Development <span class="topic-count">62</span></div>
+    <div class="topic-pill">Cybersecurity <span class="topic-count">41</span></div>
+    <div class="topic-pill">Startups <span class="topic-count">38</span></div>
+    <div class="topic-pill">Open Source <span class="topic-count">29</span></div>
+    <div class="topic-pill">Hardware <span class="topic-count">27</span></div>
+    <div class="topic-pill">Privacy <span class="topic-count">24</span></div>
+    <div class="topic-pill">Cloud Computing <span class="topic-count">22</span></div>
+    <div class="topic-pill">Developer Tools <span class="topic-count">19</span></div>
+    <div class="topic-pill">Tech Culture <span class="topic-count">17</span></div>
+    <div class="topic-pill">Mobile <span class="topic-count">15</span></div>
+    <div class="topic-pill">Blockchain <span class="topic-count">12</span></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo">BYTE <span>BETA</span></div>
+    <p>Independent technology journalism for people who care about how the internet works — and why it matters.</p>
+  </div>
+  <div>
+    <h4>Explore</h4>
+    <ul>
+      <li><a href="#">Latest Articles</a></li>
+      <li><a href="#">Featured Stories</a></li>
+      <li><a href="#">Podcast</a></li>
+      <li><a href="#">Newsletter</a></li>
+      <li><a href="#">Topics</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">About BYTE</a></li>
+      <li><a href="#">Write for Us</a></li>
+      <li><a href="#">Advertise</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 BYTE Magazine. All rights reserved.</span>
+  <span>Made with curiosity.</span>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Topic pills hover
+  document.querySelectorAll('.topic-pill').forEach(pill => {
+    pill.addEventListener('mouseenter', () => {
+      pill.querySelector('.topic-count').style.color = '#888';
+    });
+    pill.addEventListener('mouseleave', () => {
+      pill.querySelector('.topic-count').style.color = '';
+    });
+  });
+
+  // Newsletter button
+  document.querySelector('.nl-btn').addEventListener('click', () => {
+    const input = document.querySelector('.nl-input');
+    if (input.value.includes('@')) {
+      document.querySelector('.nl-btn').textContent = '✓ You\'re subscribed!';
+      document.querySelector('.nl-btn').style.background = '#2a6e00';
+      input.value = '';
+    } else {
+      input.style.border = '1px solid red';
+      setTimeout(() => input.style.border = '', 1500);
+    }
+  });
+</script>
+</body>
+</html>
